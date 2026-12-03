@@ -24,9 +24,11 @@ npm run dev
 - 레이아웃: `index.template.html`
 - 색상·간격·모바일 스타일: `styles.css`
 - 파비콘: `favicon.svg`
+- 캐릭터 이미지: `assets/juan-mascot.png`
+- 캐릭터 움직임·정지 버튼: `mascot.js`, `styles.css`의 `mascot-*` 규칙
 - 최종 결과물: `dist/` (빌드로 생성, Git 제외)
 
-완성된 HTML에 콘텐츠가 들어가므로 방문자 브라우저에서 JavaScript를 끄거나 외부 폰트가 로드되지 않아도 소개와 링크를 사용할 수 있습니다.
+완성된 HTML에 콘텐츠가 들어가므로 방문자 브라우저에서 JavaScript를 끄거나 외부 폰트가 로드되지 않아도 소개와 링크를 사용할 수 있습니다. 캐릭터는 JavaScript가 켜져 있으면 가볍게 떠오르고, 마우스를 올리면 좌우로 인사합니다. 프로필 카드의 버튼으로 멈추거나 다시 켤 수 있습니다. 기기의 ‘동작 줄이기’가 켜져 있거나 JavaScript가 꺼져 있으면 정지 이미지로 표시됩니다.
 
 ## 프로젝트 추가
 

@@ -8,7 +8,9 @@ const routes = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
-  ['/favicon.svg', ['favicon.svg', 'image/svg+xml']]
+  ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
+  ['/mascot.js', ['mascot.js', 'text/javascript; charset=utf-8']],
+  ['/assets/juan-mascot.png', ['assets/juan-mascot.png', 'image/png']]
 ]);
 
 export function createPreviewServer(directory = join(root, 'dist')) {

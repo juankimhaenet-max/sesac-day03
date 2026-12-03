@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
+  <script src="./mascot.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -36,7 +37,13 @@
         </section>
         <aside class="identity" aria-label="프로필">
           <p class="eyebrow">Nice to meet you</p>
-          <div class="avatar" aria-hidden="true"><div class="petal"></div><span>{{initial}}</span></div>
+          <div class="mascot-group">
+            <div class="mascot-stage" data-motion="paused">
+              <span class="mascot-shadow" aria-hidden="true"></span>
+              <div class="mascot-float"><img class="mascot-image" src="./assets/juan-mascot.png" width="1280" height="1280" alt="손을 들어 인사하는 {{name}} 캐릭터" decoding="async"></div>
+            </div>
+            <button class="motion-toggle" type="button" aria-label="캐릭터 움직임" aria-pressed="false" hidden>움직임 켜기</button>
+          </div>
           <div class="identity-name"><p class="name">{{name}}</p><p class="role">{{role}}</p></div>
           <ul class="facts" aria-label="프로필 정보"><li>{{birthAndAge}}</li><li>{{mbti}}</li></ul>
         </aside>
