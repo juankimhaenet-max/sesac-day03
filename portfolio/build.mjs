@@ -8,7 +8,7 @@ const html = renderSite(content, template);
 await mkdir(file('dist/'), { recursive: true });
 await mkdir(file('dist/assets/'), { recursive: true });
 await writeFile(file('dist/index.html'), html, 'utf8');
-for (const asset of ['styles.css', 'favicon.svg', 'mascot.js', 'assets/juan-mascot.png']) {
+for (const asset of ['styles.css', 'favicon.svg', 'mascot.js', 'assets/juan-mascot.png', 'assets/juan-mascot-wave.png']) {
   await copyFile(file(asset), file(`dist/${asset}`));
 }
 console.log(`Built ${file('dist/index.html').pathname}`);

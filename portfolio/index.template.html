@@ -19,6 +19,8 @@
 </head>
 <body id="top">
   <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <div class="wrap">
     <header class="site-header">
       <a class="brand" href="#top" aria-label="{{brand}} · {{name}} 포트폴리오 맨 위로"><span aria-hidden="true">✳</span>{{brand}}</a>
@@ -39,10 +41,13 @@
           <p class="eyebrow">Nice to meet you</p>
           <div class="mascot-group">
             <div class="mascot-stage" data-motion="paused">
+              <span class="mascot-hello" aria-hidden="true">반가워요! <span>✦</span></span>
+              <span class="mascot-spark spark-one" aria-hidden="true">✧</span>
+              <span class="mascot-spark spark-two" aria-hidden="true">✦</span>
               <span class="mascot-shadow" aria-hidden="true"></span>
-              <div class="mascot-float"><img class="mascot-image" src="./assets/juan-mascot.png" width="1280" height="1280" alt="손을 들어 인사하는 {{name}} 캐릭터" decoding="async"></div>
+              <div class="mascot-float"><img class="mascot-image" src="./assets/juan-mascot.png" width="1280" height="1280" alt="손을 들어 인사하는 {{name}} 캐릭터" decoding="async"><span class="mascot-sprite" role="img" aria-label="밝게 웃으며 손을 흔드는 {{name}} 캐릭터" hidden></span></div>
             </div>
-            <button class="motion-toggle" type="button" aria-label="캐릭터 움직임" aria-pressed="false" hidden>움직임 켜기</button>
+            <button class="motion-toggle" type="button" aria-label="페이지 모션" aria-pressed="false" hidden>모션 켜기</button>
           </div>
           <div class="identity-name"><p class="name">{{name}}</p><p class="role">{{role}}</p></div>
           <ul class="facts" aria-label="프로필 정보"><li>{{birthAndAge}}</li><li>{{mbti}}</li></ul>

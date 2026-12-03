@@ -15,6 +15,7 @@ test('preview serves generated files and never exposes source or arbitrary paths
   await mkdir(join(directory, 'assets'));
   const imageBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII=', 'base64');
   await writeFile(join(directory, 'assets', 'juan-mascot.png'), imageBytes);
+  await writeFile(join(directory, 'assets', 'juan-mascot-wave.png'), imageBytes);
   await writeFile(join(directory, 'mascot.js'), '/* mascot motion controls */');
   const server = createPreviewServer(directory);
   t.after(async () => { await new Promise(resolve => server.close(resolve)); await rm(directory, { recursive: true, force: true }); });
@@ -29,6 +30,9 @@ test('preview serves generated files and never exposes source or arbitrary paths
   assert.equal(mascot.status, 200);
   assert.equal(mascot.headers.get('content-type'), 'image/png');
   assert.deepEqual(Buffer.from(await mascot.arrayBuffer()), imageBytes);
+  const wave = await fetch(`${base}/assets/juan-mascot-wave.png`);
+  assert.equal(wave.status, 200);
+  assert.equal(wave.headers.get('content-type'), 'image/png');
   const script = await fetch(`${base}/mascot.js`);
   assert.equal(script.status, 200);
   assert.match(script.headers.get('content-type'), /javascript/);
