@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, writeFile, mkdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { once } from 'node:events';
+
+import { createPreviewServer } from './preview.mjs';
+
+test('preview serves generated files and never exposes source or arbitrary paths', async t => {
+  assert.equal(typeof createPreviewServer, 'function', 'preview server must exist');
+  const directory = await mkdtemp(join(tmpdir(), 'juan-preview-'));
+  await writeFile(join(directory, 'index.html'), '<h1>김주안</h1>');
+  await writeFile(join(directory, 'content.json'), '{"private":"source"}');
+  await mkdir(join(directory, 'assets'));
+  const imageBytes = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII=', 'base64');
+  await writeFile(join(directory, 'assets', 'juan-mascot.png'), imageBytes);
+  await writeFile(join(directory, 'assets', 'juan-mascot-wave.png'), imageBytes);
+  await writeFile(join(directory, 'mascot.js'), '/* mascot motion controls */');
+  const server = createPreviewServer(directory);
+  t.after(async () => { await new Promise(resolve => server.close(resolve)); await rm(directory, { recursive: true, force: true }); });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const page = await fetch(base);
+  assert.equal(page.status, 200);
+  assert.match(page.headers.get('content-type'), /text\/html.*utf-8/);
+  assert.equal(await page.text(), '<h1>김주안</h1>');
+  const mascot = await fetch(`${base}/assets/juan-mascot.png`);
+  assert.equal(mascot.status, 200);
+  assert.equal(mascot.headers.get('content-type'), 'image/png');
+  assert.deepEqual(Buffer.from(await mascot.arrayBuffer()), imageBytes);
+  const wave = await fetch(`${base}/assets/juan-mascot-wave.png`);
+  assert.equal(wave.status, 200);
+  assert.equal(wave.headers.get('content-type'), 'image/png');
+  const script = await fetch(`${base}/mascot.js`);
+  assert.equal(script.status, 200);
+  assert.match(script.headers.get('content-type'), /javascript/);
+  assert.equal((await fetch(`${base}/content.json`)).status, 404);
+  assert.equal((await fetch(`${base}/..%2fcontent.json`)).status, 404);
+  assert.equal((await fetch(`${base}/`, { method: 'POST' })).status, 405);
+  const head = await fetch(base, { method: 'HEAD' });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), '');
+});

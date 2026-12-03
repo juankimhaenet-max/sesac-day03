@@ -19,3 +19,9 @@ __pycache__/
 
 # Superpowers 플러그인이 화면 목업을 띄울 때 만드는 폴더
 .superpowers/
+
+# 과제 2 수집 데이터와 이어서 수집하는 로컬 진행 파일
+collect/*.csv
+collect/*.csv.tmp
+collect/.aitimes-progress.json
+collect/.aitimes-progress.json.tmp

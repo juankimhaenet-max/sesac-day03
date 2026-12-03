@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f8">
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./mascot.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">본문으로 바로가기</a>
+  <div class="ambient" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="{{brand}} · {{name}} 포트폴리오 맨 위로"><span aria-hidden="true">✳</span>{{brand}}</a>
+      <nav aria-label="주 메뉴"><a href="#about">About me</a><a href="#values">My values</a><a href="#learning">Learning <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <main id="main">
+      <div class="hero">
+        <section class="hero-intro" aria-labelledby="intro-heading">
+          <p class="eyebrow">A little space for who I am</p>
+          <h1 id="intro-heading">{{heroLine1}}<br><span>{{heroLine2}}</span><br>{{heroLine3}}</h1>
+          <p class="hero-description">{{heroDescription}}</p>
+          <div class="external-links">
+            <a href="{{githubUrl}}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a>
+            <a href="{{tilUrl}}" target="_blank" rel="noopener noreferrer">Notion TIL <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a>
+          </div>
+        </section>
+        <aside class="identity" aria-label="프로필">
+          <p class="eyebrow">Nice to meet you</p>
+          <div class="mascot-group">
+            <div class="mascot-stage" data-motion="paused">
+              <span class="mascot-hello" aria-hidden="true">반가워요! <span>✦</span></span>
+              <span class="mascot-spark spark-one" aria-hidden="true">✧</span>
+              <span class="mascot-spark spark-two" aria-hidden="true">✦</span>
+              <span class="mascot-shadow" aria-hidden="true"></span>
+              <div class="mascot-float"><img class="mascot-image" src="./assets/juan-mascot.png" width="1280" height="1280" alt="손을 들어 인사하는 {{name}} 캐릭터" decoding="async"><span class="mascot-sprite" role="img" aria-label="밝게 웃으며 손을 흔드는 {{name}} 캐릭터" hidden></span></div>
+            </div>
+            <button class="motion-toggle" type="button" aria-label="페이지 모션" aria-pressed="false" hidden>모션 켜기</button>
+          </div>
+          <div class="identity-name"><p class="name">{{name}}</p><p class="role">{{role}}</p></div>
+          <ul class="facts" aria-label="프로필 정보"><li>{{birthAndAge}}</li><li>{{mbti}}</li></ul>
+        </aside>
+      </div>
+      <section class="about white-card split-card" id="about" aria-labelledby="about-heading">
+        <p class="section-label">01 / About me</p>
+        <div><h2 id="about-heading">{{aboutTitle}}</h2><p class="section-copy">{{aboutDescription}}</p></div>
+      </section>
+      <div class="hobbies">
+        <section class="hobby curiosity" aria-labelledby="hobby-one">
+          <p class="eyebrow">Things I enjoy / 01</p>
+          <svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><path d="M30 8V52M8 30H52M14 14L46 46M14 46L46 14" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg>
+          <h2 id="hobby-one">{{hobby1Title}}</h2><p class="section-copy">{{hobby1Description}}</p>
+        </section>
+        <section class="hobby food" aria-labelledby="hobby-two">
+          <p class="eyebrow">Things I enjoy / 02</p>
+          <svg viewBox="0 0 60 60" fill="none" aria-hidden="true"><circle cx="30" cy="30" r="22" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="30" r="16" fill="currentColor" opacity=".7"/><path d="M19 30C25 20 34 21 41 30" stroke="#f4e7da" stroke-width="2"/></svg>
+          <h2 id="hobby-two">{{hobby2Title}}</h2><p class="section-copy">{{hobby2Description}}</p>
+        </section>
+      </div>
+      <section class="values" id="values" aria-labelledby="values-heading">
+        <h2 id="values-heading" class="eyebrow">02 / What I believe</h2>
+        <span class="huge-star" aria-hidden="true">✳</span>
+        <blockquote>{{valueLine1}}<br><span>{{valueHighlight}}</span>{{valueLine2}}<br>{{valueLine3}}</blockquote>
+        <p class="value-footnote">{{valueFootnote}}</p>
+      </section>
+      <section class="learning white-card split-card" id="learning" aria-labelledby="learning-heading">
+        <p class="section-label">03 / Learning</p>
+        <div><h2 id="learning-heading">{{learningTitle}}</h2><p class="section-copy">{{learningDescription}}</p>
+          <div class="education"><div><h3>{{educationTitle}}</h3><p class="section-copy">{{educationDescription}}</p></div><a href="{{tilUrl}}" target="_blank" rel="noopener noreferrer">TIL 보기 <span aria-hidden="true">↗</span><span class="sr-only"> (새 탭)</span></a></div>
+        </div>
+      </section>
+      {{projects}}
+    </main>
+    <footer><span>© {{name}} · Learning & Living</span><span>{{footerMessage}}</span></footer>
+  </div>
+</body>
+</html>
